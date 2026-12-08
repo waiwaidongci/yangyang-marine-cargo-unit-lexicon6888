@@ -1,0 +1,88 @@
+{
+  "shift_id": "2026-12-08-evening",
+  "shift_name": "2026-12-08 晚班交班台（冷藏舱单释义复核）",
+  "rule_version": "deactivation-v2",
+  "candidates": [
+    {
+      "case_id": "rvq-01",
+      "summary": "冷藏舱单查询：２，５ ＭＴ 按北码头41号通告释义为2500千克净重；所附 mt 净重释义随补正发布而失效，旧记录曾标可签",
+      "missed_shifts": 3,
+      "explanation_status": "expired",
+      "waiting_minutes": 480,
+      "invalidation_scope": 6,
+      "legacy_sign_mark": true
+    },
+    {
+      "case_id": "rvq-02",
+      "summary": "冷藏舱单查询：同一缩写 mt 另有体积候选，旧释义把装箱员报的体积当成重量，解释已失效",
+      "missed_shifts": 2,
+      "explanation_status": "expired",
+      "waiting_minutes": 360,
+      "invalidation_scope": 3,
+      "legacy_sign_mark": false
+    },
+    {
+      "case_id": "rvq-03",
+      "summary": "冷藏舱单查询：２，５ ＭＴ 净重2500千克；补正后 reefer-mass 净重上限降至2000千克，该行当前超限，连续四个班次未复核",
+      "missed_shifts": 4,
+      "explanation_status": "valid",
+      "waiting_minutes": 620,
+      "invalidation_scope": 0,
+      "legacy_sign_mark": false
+    },
+    {
+      "case_id": "rvq-04",
+      "summary": "冷藏舱单查询：全角数字与逗号小数归一后待复核；失效释义横跨质量、体积、件数三类索引共9条记录，旧标记曾置可签",
+      "missed_shifts": 2,
+      "explanation_status": "expired",
+      "waiting_minutes": 200,
+      "invalidation_scope": 9,
+      "legacy_sign_mark": true
+    },
+    {
+      "case_id": "rvq-05",
+      "summary": "冷藏舱单查询：首版导入时零因子 bad-factor 被隔离，同缩写另有一条查询连续两班挂起",
+      "missed_shifts": 2,
+      "explanation_status": "valid",
+      "waiting_minutes": 150,
+      "invalidation_scope": 0,
+      "legacy_sign_mark": false
+    },
+    {
+      "case_id": "rvq-06",
+      "summary": "冷藏舱单查询：净重与毛重证据同时符合且制单表未指定口径，旧歧义释义已随口径规则更新失效",
+      "missed_shifts": 1,
+      "explanation_status": "expired",
+      "waiting_minutes": 540,
+      "invalidation_scope": 4,
+      "legacy_sign_mark": false
+    },
+    {
+      "case_id": "rvq-07",
+      "summary": "冷藏舱单查询：箱型独立上限核对，上一班已获复核结论，无失效解释",
+      "missed_shifts": 0,
+      "explanation_status": "valid",
+      "waiting_minutes": 80,
+      "invalidation_scope": 0,
+      "legacy_sign_mark": false
+    },
+    {
+      "case_id": "rvq-08",
+      "summary": "冷藏舱单查询：数据源临时撤回影响历史复查，旧解释失效且留有旧规则下的可签标记",
+      "missed_shifts": 0,
+      "explanation_status": "expired",
+      "waiting_minutes": 120,
+      "invalidation_scope": 2,
+      "legacy_sign_mark": true
+    },
+    {
+      "case_id": "rvq-09",
+      "summary": "冷藏舱单查询：拼错的单位按未知单位保留为未知单位，连续两班未排入复核",
+      "missed_shifts": 2,
+      "explanation_status": "valid",
+      "waiting_minutes": 260,
+      "invalidation_scope": 0,
+      "legacy_sign_mark": false
+    }
+  ]
+}

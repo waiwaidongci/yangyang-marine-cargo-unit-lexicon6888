@@ -92,3 +92,54 @@ Content-Type: application/json
   "basis": "net",
   "equipment": "reefer"
 }
+
+###
+
+# 5. Evening handover desk: adopt the three-slot shift roster.
+#    Retrying the same shift_id returns the identical list and order
+#    (shift-level persistence); an Idempotency-Key additionally replays the
+#    exact receipt. The full worked packet is fixtures/evening-shift-roster.json.
+POST {{base}}/v1/actions/plan-shift-review
+Content-Type: application/json
+Idempotency-Key: shift-2026-12-08-evening
+
+{
+  "shift_id": "2026-12-08-evening",
+  "rule_version": "deactivation-v2",
+  "candidates": [
+    {
+      "case_id": "rvq-03",
+      "summary": "连续四个班次未复核的超限净重查询",
+      "missed_shifts": 4,
+      "explanation_status": "valid",
+      "waiting_minutes": 620,
+      "invalidation_scope": 0
+    },
+    {
+      "case_id": "rvq-06",
+      "summary": "净重/毛重歧义且旧释义已失效",
+      "missed_shifts": 1,
+      "explanation_status": "expired",
+      "waiting_minutes": 540,
+      "invalidation_scope": 4
+    },
+    {
+      "case_id": "rvq-01",
+      "summary": "连续三班未复核且失效范围6条，旧标记曾置可签",
+      "missed_shifts": 3,
+      "explanation_status": "expired",
+      "waiting_minutes": 480,
+      "invalidation_scope": 6,
+      "legacy_sign_mark": true
+    },
+    {
+      "case_id": "rvq-04",
+      "summary": "等待200分钟但失效范围9条的落选候选",
+      "missed_shifts": 2,
+      "explanation_status": "expired",
+      "waiting_minutes": 200,
+      "invalidation_scope": 9,
+      "legacy_sign_mark": true
+    }
+  ]
+}

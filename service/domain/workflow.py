@@ -1,5 +1,5 @@
 """Wire publication, operator review and online evidence retrieval."""
-from . import decisions, journal, postings, semantics, withdrawals
+from . import decisions, journal, postings, semantics, shift_roster, withdrawals
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     postings.setup(db)
     withdrawals.setup(db)
     decisions.setup(db)
+    shift_roster.setup(db)
 
 
 def publish(db, data):
@@ -36,8 +37,12 @@ ACTIONS = {
     'review-observation': decisions.review,
     'observation-timeline': decisions.timeline,
     'observation-review-queue': decisions.review_queue,
+    'plan-shift-review': shift_roster.plan,
+    'shift-review-roster': shift_roster.plan,
     'preview-withdrawal-impact': withdrawals.impact,
     'explain-retrieval': postings.explain_retrieval,
 }
 
-REPLAY_ACTIONS = set()
+#: Roster adoption is safe to replay with an Idempotency-Key; the shift_id
+#: table additionally makes an unkeyed same-shift retry return the same list.
+REPLAY_ACTIONS = {'plan-shift-review'}

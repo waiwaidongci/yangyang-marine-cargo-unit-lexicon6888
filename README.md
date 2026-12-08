@@ -13,9 +13,12 @@ python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 snapshot state/demo-backup.sqlite3
 python3 -m service inspect-snapshot state/demo-backup.sqlite3
 python3 -m service --db state/live.sqlite3 serve
+python3 -m service --db state/shift.sqlite3 plan-shift-review --input fixtures/evening-shift-roster.json
 ```
 
 使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。
+
+晚班交班台的三席复核名单由 `plan-shift-review`（别名 `shift-review-roster`）编排：连续两班未复核与“已失效且现行规则不可签”两类各保底至少一席；两类候选均超过一席时，余席按等待时长降序、失效范围降序、编号升序确定性选取；停用规则 `deactivation-v2` 更新后，已失效解释一律不能标为可签；同一 `shift_id` 的名单首次采用后持久化，同班重试（含重启）名单与顺序保持一致。2026-12-08 晚班实际采用的三笔清单、六笔未入选原因与验证记录见[晚班名单报告](docs/SHIFT-HANDOVER-2026-12-08.md)，候选数据包为 `fixtures/evening-shift-roster.json`。
 
 ## 容器运行
 
@@ -47,10 +50,11 @@ service/             业务服务包
     postings.py        Build structured posting keys incrementally from admitted evidence mutations.
     semantics.py       Interpret cargo line quantities by equipment, dimensions and unit regulation.
     withdrawals.py     Maintain corrective incident overlays separately from immutable releases.
+    shift_roster.py    Evening-shift three-slot roster: category guarantees, wait/scope tie-break, retry-stable adoption.
     workflow.py        Wire publication, operator review and online evidence retrieval.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
-docs/                API、运维与业务操作步骤
+fixtures/            演示步骤及可复用业务示例输入（含晚班名单数据包）
+docs/                API、运维、业务操作步骤与晚班名单报告
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
@@ -63,4 +67,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [晚班复核名单报告（2026-12-08）](docs/SHIFT-HANDOVER-2026-12-08.md)
 - [备份与恢复](docs/OPERATIONS.md)
